@@ -53,7 +53,7 @@ class Ar:
                     model = AutoReg(series, lags=self.lags).fit()
                     pred = model.predict(start=len(series), end=len(series))
                     preds[i, j] = pred[0]
-                    series.append(pred[0])  # 滚动加入预测值
+                    series.append(pred[0])  # append predicted value for rolling forecast
                 except Exception as e:
                     print(f"[AutoReg] Failed at node {j}, step {i}: {e}")
                     preds[i, j] = np.nan
